@@ -13,6 +13,7 @@ from shared.driver import (
     safe_quit,
 )
 from shared.scroll import full_scroll
+from shared.series_ids import canonical_asura_series_id
 
 
 DELAY_BETWEEN_CHAPTERS = (3, 6)
@@ -50,7 +51,7 @@ def get_series_id(url):
 
     slug = match.group(1)
     slug = re.sub(r'-[a-f0-9]{6,10}$', '', slug)
-    return slug
+    return canonical_asura_series_id(slug)
 
 
 def is_driver_alive(driver):
