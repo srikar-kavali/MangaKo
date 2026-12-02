@@ -8,6 +8,7 @@ import ssl
 import certifi
 import undetected_chromedriver as uc
 from urllib.parse import urlparse
+from shared.series_ids import canonical_asura_series_id
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -77,7 +78,7 @@ def get_series_id(url):
             return None
         slug = match.group(1)
         slug = re.sub(r'-[a-f0-9]{6,10}$', '', slug)
-        return slug
+        return canonical_asura_series_id(slug)
 
     if site == "vortex":
         # /series/series-name  →  use as-is, prefix to avoid collisions
