@@ -987,6 +987,54 @@ export const manhwas = [
         genres: ['Action', 'Adventure', 'Fantasy', 'Martial Arts', 'Mystery', 'Psychological', 'Sci-Fi', 'Supernatural'],
         status: "Ongoing",
     },
+    {
+        id: "a-space-marine-gets-a-status-windows",
+        title: "A Space Marine Gets a Status Window",
+        source: "asura",
+        description: "In the year 2126, humanity has mastered gate technology to colonize space—and wage relentless war against alien monsters across the galaxy. Space Marine Kim Seo-jun thought he had already served his time, but a forced re-enlistment drags him right back to the front lines. Except this time, on the very first day of his second term, an impossible pop-up appears before his eyes: [Status Window Activated.] Armed with game-like system mechanics in a sci-fi battlefield, Seo-jun is about to show the universe what a veteran marine can truly do when the system has his back.",
+        genres: ["Action", "Adventure", "Drama", "Fantasy", "Sci-Fi"],
+        status: "Ongoing",
+    },
+    {
+        id: "fell-into-the-murim-with-an-insta-kill-skill",
+        title: "Fell into the Murim With an Insta-Kill Skill",
+        source: "asura",
+        description: "Yeon Sowol, a South Korean high school senior, was confident in one thing: studying.\n" +
+            "\n" +
+            "On the day of the long-awaited CSAT, the bus taking Sowol to the test site plunged off the road, bringing everything to a sudden, pointless end…\n" +
+            "\n" +
+            "…or so Sowol thought.\n" +
+            "\n" +
+            "\"Seems like I landed in a martial arts world.\"",
+        genres: ["Action", "Adventure", "Fantasy", "Martial Arts", "Murim"],
+        status: "Ongoing",
+    },
+    {
+        id: "surviving-the-northern-front-with-gukbap",
+        title: "Surviving the Northern Front with Gukbap",
+        source: "asura",
+        description: "One day, Ian wakes up on the Northern Front—the harshest, most savage battlefield in the game. All he has is a seemingly useless shop window that lets him buy ingredients.\n" +
+            "\n" +
+            "Just as he’s about to freeze to death, he’s rescued by Bert, the owner of the Fairy’s Bridge Inn. But his relief is short-lived. Bert is a vicious man who enslaves outsiders before murdering them, and Ian is forced to kill him to survive—only to be caught in the act by a guard named Zeros!\n" +
+            "\n" +
+            "In exchange for turning a blind eye to the killing, Zeros demands a cut of the inn’s takings. Left with no choice, Ian reluctantly agrees.\n" +
+            "\n" +
+            "Having grown up in his family’s gukbap restaurant, Ian boldly scraps the medieval Western menu and serves up Korean soul food instead: gukbap, a hearty soup with rice.\n" +
+            "\n" +
+            "Can he survive among these brutal barbarians with nothing but a bowl of gukbap?",
+        genres: ["Action", "Adventure", "Fantasy", "Slice of Life", "Supernatural"],
+        status: "Ongoing",
+    },
+    {
+        id: "invincible-mumu",
+        title: "Invincible Mumu",
+        source: "asura",
+        description: "Abandoned at birth after losing his parents, Mumu was taken in by Yu Yeopgyeong, a scholar exiled at the behest of an immortal, and raised as his adopted son. For nearly 17 years, Mumu did nothing but train his muscles under his adoptive father's watchful eye. When the latter's exile finally came to an end, the two returned home. However, a series of events leads Mumu to enroll in the Changcheon Martial Arts Academy, a school for the rising talents of the Murim.",
+        genres: ["Action", "Adventure", "Comedy", "Martial Arts", "Murim"],
+        status: "Ongoing",
+    },
+
+
     /*
     {
         id: "",

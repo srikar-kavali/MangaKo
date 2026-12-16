@@ -58,6 +58,11 @@ export const COVER_URLS = {
     "absolute-domination":                                          "https://cdn.asurascans.com/asura-images/covers/absolute-domination.f6bad6-400.webp",
     "sword-of-the-undying":                                         "https://cdn.asurascans.com/asura-images/covers/sword-of-the-undying.ff1731-400.webp",
     "regressing-as-the-reincarnated-bastard-of-the-swor":           "https://cdn.asurascans.com/asura-images/covers/regressing-as-the-reincarnated-bastard-of-the-swor.2afccc-400.webp",
+    "a-space-marine-gets-a-status-windows":                         "https://cdn.asurascans.com/asura-images/covers/a-space-marine-gets-a-status-windows.ea832a-400.webp",
+    "fell-into-the-murim-with-an-insta-kill-skill":                 "https://cdn.asurascans.com/asura-images/covers/fell-into-the-murim-with-an-insta-kill-skill.f86865-400.webp",
+    "surviving-the-northern-front-with-gukbap":                     "https://cdn.asurascans.com/asura-images/covers/surviving-the-northern-front-with-gukbap.f5c983-400.webp",
+    "invincible-mumu":                                              "https://cdn.asurascans.com/asura-images/covers/invincible-mumu.dc9dbe-400.webp",
+
 
     "mgeko__a-returner-s-magic-should-be-special-mg1-njfia":        "https://imgsrv5.com/avatar/288x412/media/manga_covers/a-returner-s-magic-should-be-speci.png",
     "mgeko__absolute-dominion":                                     "https://imgsrv5.com/avatar/288x412/media/manga_covers/Absolute-Dominion-193x278.webp",
