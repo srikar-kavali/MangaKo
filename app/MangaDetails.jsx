@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import {
     View, Text, Image, StyleSheet, ActivityIndicator,
-    ScrollView, Pressable, SafeAreaView, StatusBar, useWindowDimensions,
+    ScrollView, Pressable, SafeAreaView, StatusBar, useWindowDimensions, Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,6 +21,7 @@ import { addFavorite, removeFavorite, getFavorites, getLastReadChapter, saveLast
 import { getCoverUrl as getStaticCover } from "../services/coverurls";
 import { discoverReadingSources, sourcePreferenceKey, sourceSelectionKey, seriesMetadataKey, sourceStorageKey, sourceDetailPath, highestChapterNumber, compareChapterCoverage } from "../services/sourceOptions";
 import { queueLibrarySync } from "../services/accountSync";
+import OfflineDownloadPanel from '../components/OfflineDownloadPanel';
 
 const C = {
     bg0:'#07070a', bg1:'#0c0c10', bg2:'#111118', bg3:'#18181f', bg4:'#1f1f28',
@@ -657,6 +658,15 @@ const MangaDetails = () => {
                             <View key={i} style={S.tagFull}><Text style={S.tagFullText}>{g}</Text></View>
                         ))}
                     </View>
+                )}
+
+                {Platform.OS !== 'web' && isAsura && chapters.length > 0 && (
+                    <OfflineDownloadPanel
+                        seriesId={seriesId}
+                        title={mangaData?.title || mangaData?.name || titleParam || seriesId}
+                        chapters={chapters}
+                        lastRead={lastRead}
+                    />
                 )}
 
                 {/* CHAPTERS */}
