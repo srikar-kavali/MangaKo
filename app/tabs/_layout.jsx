@@ -61,6 +61,18 @@ export default function Layout() {
                 }}
             />
             <Tabs.Screen
+                name="downloads"
+                options={{
+                    title: 'Downloads',
+                    href: Platform.OS === 'web' ? null : undefined,
+                    tabBarIcon: ({ color, focused }) => (
+                        <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
+                            <Ionicons name={focused ? 'download' : 'download-outline'} color={color} size={20} />
+                        </View>
+                    ),
+                }}
+            />
+            <Tabs.Screen
                 name="favorites"
                 options={{
                     title: 'My List',
