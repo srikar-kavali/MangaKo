@@ -6,6 +6,7 @@ export function selectOfflineChapters(chapters, { mode = 'next', count = 10, las
   const sorted = [...chapters]
     .filter(ch => ch?.id != null && Number.isFinite(Number(ch.number ?? ch.id)))
     .sort((a, b) => Number(a.number ?? a.id) - Number(b.number ?? b.id));
+  if (mode === 'all') return sorted;
   if (mode === 'range') {
     const lo = Number(start), hi = Number(end);
     if (String(start).trim() === '' || String(end).trim() === '' || !Number.isFinite(lo) || !Number.isFinite(hi) || lo > hi) return [];
