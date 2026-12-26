@@ -3,7 +3,7 @@ import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from 'r
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { downloadAsuraChapters, listOfflineChapters } from '../services/offlineAsura';
-import { quickDownloadCounts, selectOfflineChapters } from '../services/offlineSelection.mjs';
+import { selectOfflineChapters } from '../services/offlineSelection.mjs';
 
 const C = { accent: '#7c6af5', text: '#eeedf0', muted: '#92909e', surface: '#17171f', border: '#33313f', green: '#34d399' };
 const text = { color: C.text };
@@ -25,6 +25,8 @@ export default function OfflineDownloadPanel({ seriesId, title, chapters, lastRe
   const [message, setMessage] = useState('');
   const [stored, setStored] = useState(0);
   const [trackWidth, setTrackWidth] = useState(1);
+  const minimum = Math.min(10, Math.max(1, available.length));
+  const sliderPercent = available.length <= minimum ? 100 : (count - minimum) / (available.length - minimum) * 100;
   const cancelled = useRef(false);
   useEffect(() => { setCount(v => Math.min(available.length || 1, v)); }, [available.length]);
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function OfflineDownloadPanel({ seriesId, title, chapters, lastRe
   const setFromTouch = event => {
     const x = event.nativeEvent.locationX;
     if (!Number.isFinite(x)) return;
-    setCount(Math.max(1, Math.min(available.length, Math.round(1 + (available.length - 1) * Math.max(0, Math.min(1, x / trackWidth))))));
+    setCount(Math.max(minimum, Math.min(available.length, Math.round(minimum + (available.length - minimum) * Math.max(0, Math.min(1, x / trackWidth))))));
   };
   async function download() {
     if (busy || !selected.length) return;
@@ -75,14 +77,14 @@ export default function OfflineDownloadPanel({ seriesId, title, chapters, lastRe
         <Text style={{ ...text, fontWeight: '800' }}>{count} chapters</Text>
       </View>
       <View onLayout={e => setTrackWidth(Math.max(1, e.nativeEvent.layout.width))} onStartShouldSetResponder={() => !busy} onMoveShouldSetResponder={() => !busy} onResponderGrant={setFromTouch} onResponderMove={setFromTouch}
-        accessibilityRole="adjustable" accessibilityLabel="Download count" accessibilityValue={{ min: 1, max: available.length, now: count }}
+        accessibilityRole="adjustable" accessibilityLabel="Download count" accessibilityValue={{ min: minimum, max: available.length, now: count }}
         style={{ paddingVertical: 14, justifyContent: 'center' }}>
         <View style={{ height: 5, borderRadius: 4, backgroundColor: C.border }}>
-          <View style={{ height: 5, borderRadius: 4, backgroundColor: C.accent, width: `${available.length === 1 ? 100 : (count - 1) / (available.length - 1) * 100}%` }} />
+          <View style={{ height: 5, borderRadius: 4, backgroundColor: C.accent, width: `${sliderPercent}%` }} />
         </View>
-        <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: C.accent, position: 'absolute', top: 7, left: `${available.length === 1 ? 100 : (count - 1) / (available.length - 1) * 100}%`, marginLeft: -9 }} />
+        <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: C.accent, position: 'absolute', top: 7, left: `${sliderPercent}%`, marginLeft: -9 }} />
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ color: C.muted }}>1</Text><Text style={{ color: C.muted }}>All {available.length}</Text></View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ color: C.muted }}>{minimum}</Text><Text style={{ color: C.muted }}>All {available.length}</Text></View>
       <Text style={{ ...text, fontWeight: '700' }}>Chapters to save</Text>
       <View style={{ flexDirection: 'row', gap: 7, flexWrap: 'wrap' }}>
         {[['next', 'Next unread'], ['latest', 'Latest'], ['range', 'Chapter range']].map(([id, label]) => (
