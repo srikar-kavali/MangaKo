@@ -38,6 +38,7 @@ export default function OfflineDownloadPanel({ seriesId, title, chapters, lastRe
   if (Platform.OS === 'web' || !seriesId || !available.length) return null;
 
   const setFromTouch = event => {
+    if (mode === 'all') setMode('next');
     const x = event.nativeEvent.locationX;
     if (!Number.isFinite(x)) return;
     setCount(Math.max(minimum, Math.min(available.length, Math.round(minimum + (available.length - minimum) * Math.max(0, Math.min(1, x / trackWidth))))));
@@ -68,7 +69,7 @@ export default function OfflineDownloadPanel({ seriesId, title, chapters, lastRe
             <Text style={text}>{n}</Text>
           </Pressable>
         ) : null)}
-        <Pressable accessibilityRole="button" onPress={() => { setCount(available.length); setMode('next'); }} style={option(count === available.length && mode === 'next')}>
+        <Pressable accessibilityRole="button" onPress={() => { setCount(available.length); setMode('all'); }} style={option(mode === 'all')}>
           <Text style={text}>All</Text>
         </Pressable>
       </View>
