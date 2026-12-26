@@ -27,3 +27,7 @@ test('invalid range returns no chapters and never accidentally downloads all', (
   assert.deepEqual(selectOfflineChapters(chapters, { mode: 'range', start: '30', end: '10' }), []);
   assert.deepEqual(selectOfflineChapters(chapters, { mode: 'range', start: '', end: '' }), []);
 });
+
+test('All ignores reading position and selects complete series', () => {
+  assert.equal(selectOfflineChapters(chapters, { mode: 'all', count: 124, lastRead: '120' }).length, 124);
+});
