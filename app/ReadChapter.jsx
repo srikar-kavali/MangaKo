@@ -14,6 +14,7 @@ import {
 } from "../manga_api/mangadex";
 import { updateLastRead } from "./searchStorage";
 import { Ionicons } from '@expo/vector-icons';
+import { getOfflineChapter, listOfflineChapters } from '../services/offlineAsura';
 
 const C = {
     bg0:'#000000', bg1:'#07070a', bg2:'#0c0c10', bg3:'#111118',
@@ -101,6 +102,10 @@ const ReadChapter = () => {
             try {
                 let urls = [];
                 if (isAsura && seriesId) {
+                    const offline = await getOfflineChapter(seriesId, selectedCh);
+                    if (offline) {
+                        urls = offline.pages;
+                    } else {
                     if (!BACKEND) throw new Error('EXPO_PUBLIC_CHAPTERS_API is not configured');
                     const requestUrl = `${BACKEND}/api/asura-chapters?seriesId=${encodeURIComponent(seriesId)}&chapterId=${encodeURIComponent(selectedCh)}`;
                     let res;
@@ -114,6 +119,7 @@ const ReadChapter = () => {
                         const proxyBase = workerBase || BACKEND;
                         return `${proxyBase}${workerBase && workerBase.includes('workers.dev') ? '' : '/api/image_proxy'}?url=${encodeURIComponent(u)}`;
                     });
+                    }
                 } else if (isMgeko && seriesId) {
                     if (!BACKEND) throw new Error('EXPO_PUBLIC_CHAPTERS_API is not configured');
                     const requestUrl = `${BACKEND}/api/mgeko-chapters?seriesId=${encodeURIComponent(seriesId)}&chapterId=${encodeURIComponent(selectedCh)}&live=1`;
@@ -207,6 +213,19 @@ const ReadChapter = () => {
                 }
             } catch (e) {
                 if (!cancelled) {
+                    if (isAsura && seriesId) {
+                        try {
+                            const local = (await listOfflineChapters()).filter(item => item.seriesId === seriesId)
+                                .map(item => ({ id: item.chapterId, title: `Chapter ${item.chapterId}`, number: Number(item.chapterId) || 0 }))
+                                .sort((a, b) => a.number - b.number);
+                            if (local.length) {
+                                setAllChapters(local);
+                                setChaptersError('');
+                                if (!selectedCh) setSelectedCh(local[0].id);
+                                return;
+                            }
+                        } catch (_) { /* show original network error */ }
+                    }
                     setChaptersError(e?.message || 'Chapter list could not be loaded.');
                     setAllChapters([]);
                 }
